@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>paytoflip — Premium Reseller Suppliers</title>
+    <!-- Google Fonts for modern, clean look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0A0A0F;
+            font-family: 'Inter', sans-serif;
+            color: #EDEDF0;
+            line-height: 1.4;
+        }
+
+        /* vibrant gradient accents */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.5rem 1.8rem 4rem;
+        }
+
+        /* header / navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 1.2rem;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #FFFFFF 0%, #B886FF 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo span {
+            background: none;
+            color: #B886FF;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            color: #BCBCE0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #D8B4FF;
+        }
+
+        /* hero section */
+        .hero {
+            text-align: center;
+            margin-bottom: 2.8rem;
+        }
+
+        .hero h1 {
+            font-size: 2.7rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #CB9EFF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero p {
+            color: #9F9FBF;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .badge-group {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 1.8rem 0 2rem;
+            flex-wrap: wrap;
+        }
+
+        .rating-badge {
+            background: #14141D;
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #2C2C3A;
+        }
+
+        .rating-badge i {
+            color: #FFC107;
+            margin-right: 6px;
+        }
+
+        /* card grid */
+        .products-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2.8rem;
+        }
+
+        /* category sections */
+        .price-tier {
+            margin-bottom: 0.5rem;
+        }
+
+        .tier-title {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: #A57CFF;
+            margin-bottom: 1.2rem;
+            border-left: 3px solid #A57CFF;
+            padding-left: 12px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 1.8rem;
+        }
+
+        /* product card */
+        .product-card {
+            background: #111118;
+            border-radius: 28px;
+            padding: 1.4rem 1.4rem 1.8rem;
+            transition: all 0.25s ease;
+            border: 1px solid #22222C;
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.6);
+            position: relative;
+            backdrop-filter: blur(2px);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #5E3A9A;
+            box-shadow: 0 20px 30px -12px rgba(128, 90, 213, 0.2);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            background: #1F1A2E;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            color: #C9AFFF;
+            letter-spacing: 0.3px;
+            border: 0.5px solid #3A2C54;
+        }
+
+        .product-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: #C599FF;
+        }
+
+        .product-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.2px;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: #A9A9C9;
+            margin-bottom: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .current-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #F2EFFF;
+        }
+
+        .old-price {
+            font-size: 1rem;
+            color: #6F6F92;
+            text-decoration: line-through;
+        }
+
+        .sale-tag {
+            background: #A842FF20;
+            border-radius: 50px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #CCAAFF;
+            border: 0.5px solid #A842FF40;
+        }
+
+        .btn-buy {
+            width: 100%;
+            background: #29223B;
+            border: none;
+            padding: 0.9rem 0;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #F0E9FF;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-buy i {
+            font-size: 0.9rem;
+        }
+
+        .btn-buy:hover {
+            background: #5F3B9C;
+            color: white;
+            box-shadow: 0 0 8px #A06EFF60;
+        }
+
+        /* Top bundle section specific (3 most expensive) */
+        .top-bundles {
+            margin-bottom: 1rem;
+        }
+
+        .top-bundles .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        /* highlight the most expensive card on top visually (the first in grid) */
+        .premium-card {
+            border: 1px solid #A858FF40;
+            background: linear-gradient(145deg, #12101C, #0E0C16);
+        }
+
+        /* footer */
+        .footer {
+            margin-top: 4rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #5E5E7E;
+            border-top: 1px solid #1D1D2A;
+            padding-top: 2rem;
+        }
+
+        .footer a {
+            color: #B77CFF;
+            text-decoration: none;
+        }
+
+        @media (max-width: 780px) {
+            .container {
+                padding: 1rem 1.2rem 3rem;
+            }
+            .top-bundles .cards {
+                grid-template-columns: 1fr;
+            }
+            .cards {
+                grid-template-columns: 1fr;
+            }
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        button {
+            background: none;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- header with paytoflip style -->
+    <div class="navbar">
+        <div class="logo">payto<span>flip</span> <i class="fas fa-arrow-trend-up" style="font-size: 1.3rem; background: none; color: #B886FF;"></i></div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Chats</a>
+            <a href="#">Apps</a>
+            <a href="#">Products</a>
+            <a href="#">About</a>
+        </div>
+    </div>
+
+    <div class="hero">
+        <h1>Start flipping today.<br>Wholesale prices, premium vendors.</h1>
+        <p>Get instant access to verified overseas & USA suppliers — pay less to flip for more.</p>
+        <div class="badge-group">
+            <div class="rating-badge"><i class="fas fa-star"></i> 4.98/5 · 2,400+ reviews</div>
+            <div class="rating-badge"><i class="fas fa-users"></i> 50,000+ resellers</div>
+            <div class="rating-badge"><i class="fas fa-globe"></i> Direct supplier access</div>
+        </div>
+    </div>
+
+    <div class="products-grid">
+        <!-- 1. TOP 3 most expensive: structure as requested -->
+        <div class="price-tier top-bundles">
+            <div class="tier-title">💎 TOP FLIPPER BUNDLES</div>
+            <div class="cards">
+                <!-- MOST EXPENSIVE: $34.99 USA SUPPLIERS+ ALL VENDORS -->
+                <div class="product-card premium-card">
+                    <div class="card-badge">🔥 BEST VALUE</div>
+                    <div class="product-icon"><i class="fas fa-crown"></i></div>
+                    <div class="product-title">USA SUPPLIERS+ ALL VENDORS</div>
+                    <div class="product-desc">Ultimate flip kit: domestic USA suppliers + all overseas vendors (cologne, clothing, shoes, bags, electronics & more). Max margins.</div>
+                    <div class="price-row">
+                        <span class="current-price">$34.99</span>
+                        <span class="old-price">$79.99</span>
+                        <span class="sale-tag">SALE</span>
+                    </div>
+                    <button class="btn-buy" onclick="alert('🔒 Checkout: USA SUPPLIERS+ ALL VENDORS - $34.99 one-time')"><i class="fas fa-bolt"></i> Get access →</button>
+                </div>
+                <!-- 2nd most expensive: USA SUPPLIER PACK $29.99 -->
+                <div class="product-card">
+                    <div class="card-badge">🇺🇸 USA BASED</div>
+                    <div class="product-icon"><i class="fas fa-boxes"></i></div>
+                    <div class="product-title">USA SUPPLIER PACK</div>
+                    <div class="product-desc">Domestic supplier pack — verified premium inventory, fast shipping within US. High-demand products at wholesale.</div>
+                    <div class="price-row">
+                        <span class="current-price">$29.99</span>
+                        <span class="old-price">$59.99</span>
+                        <span class="sale-tag">SALE</span>
+                    </div>
+                    <button class="btn-buy" onclick="alert('🔒 Checkout: USA SUPPLIER PACK - $29.99 one-time')"><i class="fas fa-bolt"></i> Get access →</button>
+                </div>
+                <!-- 3rd: ALL VENDOR BUNDLE $24.99 -->
+                <div class="product-card">
+                    <div class="card-badge">📦 FULL OVERSEAS</div>
+                    <div class="product-icon"><i class="fas fa-globe"></i></div>
+                    <div class="product-title">ALL VENDOR BUNDLE</div>
+                    <div class="product-desc">Complete overseas vendor access: cologne, AirPods, clothing, shoes, watches, bags, Meta glasses, ALO sets & more.</div>
+                    <div class="price-row">
+                        <span class="current-price">$24.99</span>
+                        <span class="old-price">$59.00</span>
+                        <span class="sale-tag">SALE</span>
+                    </div>
+                    <button class="btn-buy" onclick="alert('🔒 Checkout: ALL VENDOR BUNDLE - $24.99 one-time')"><i class="fas fa-bolt"></i> Get access →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. $9.99 vendors section (first tier under the top 3) -->
+        <div class="price-tier">
+            <div class="tier-title">⚡ BEST ENTRY · $9.99 EACH</div>
+            <div class="cards">
+                <!-- COLOGNE SUPPLIER $9.99 -->
+                <div class="product-card">
+                    <div class="card-badge">FRAGRANCE</div>
+                    <div class="product-icon"><i class="fas fa-spray-can-sparkles"></i></div>
+                    <div class="product-title">COLOGNE SUPPLIER</div>
+                    <div class="product-desc">Premium designer fragrances at wholesale. High-demand scents, direct overseas supplier.</div>
+                    <div class="price-row"><span class="current-price">$9.99</span><span class="old-price">$29.99</span><span class="sale-tag">LIMITED</span></div>
+                    <button class="btn-buy" onclick="alert('🔒 Checkout: COLOGNE SUPPLIER - $9.99 one-time')"><i class="fas fa-cart-shopping"></i> Get access</button>
+                </div>
+                <!-- AIRPOD SUPPLIER $9.99 -->
+                <div class="product-card">
+                    <div class="card-badge">AUDIO</div>
+                    <div class="product-icon"><i class="fas fa-headphones"></i></div>
+                    <div class="product-title">AIRPOD SUPPLIER</div>
+                    <div class="product-desc">Premium AirPods & audio accessories. High-quality replicas & bulk wholesale pricing.</div>
+                    <div class="price-row"><span class="current-price">$9.99</span><span class="old-price">$29.99</span><span class="sale-tag">SALE</span></div>
+                    <button class="btn-buy" onclick="alert('🔒 Checkout: AIRPOD SUPPLIER - $9.99 one-time')"><i class="fas fa-cart-shopping"></i> Get access</button>
+                </div>
+                <!-- CLOTHING VENDOR $9.99 -->
+                <div class="product-card">
+                    <div class="card-badge">APPAREL</div>
+                    <div class="product-icon"><i class="fas fa-shirt"></i></div>
+                    <div class="product-title">CLOTHING VENDOR</div>
+                    <div class="product-desc">Overseas clothing supplier — streetwear, essentials, premium fabrics at wholesale prices.</div>
+                    <div class="price-row"><span class="current-price">$9.99</span><span class="old-price">$34.99</span><span class="sale-tag">FLIP</span></div>
+                    <button class="btn-buy" onclick="alert('🔒 Checkout: CLOTHING VENDOR - $9.99 one-time')"><i class="fas fa-cart-shopping"></i> Get access</button>
+                </div>
+                <!-- META GLASSES VENDOR $9.99 -->
+                <div class="product-card">
+                    <div class="card-badge">SMART TECH</div>
+                    <div class="product-icon"><i class="fas fa-glasses"></i></div>
+                    <div class="product-title">META GLASSES VENDOR</div>
+                    <div class="product-desc">Meta glasses & smart eyewear replicas — high demand, huge resell margins.</div>
+                    <div class="price-row"><span class="current-price">$9.99</span><span class="old-price">$39.99</span><span class="sale-tag">HOT</span></div>
+                    <button class="btn-buy" onclick="alert('🔒 Checkout: META GLASSES VENDOR - $9.99 one-time')"><i class="fas fa-cart-shopping"></i> Get access</button>
+                </div>
+                <!-- ALO SET VENDOR $9.99 -->
+                <div class="product-card">
+                    <div class="card-badge">ACTIVEWEAR</div>
+                    <div class="product-icon"><i class="fas fa-person-walking"></i></div>
+                    <div class="product-title">ALO SET VENDOR</div>
+                    <div class="product-desc">Premium ALO-inspired yoga sets & athleisure. Wholesale pricing, top-tier quality.</div>
+                    <div class="price-row"><span class="current-price">$9.99</span><span class="old-price">$44.99</span><span class="sale-tag">DROP</span></div>
+                    <button class="btn-buy" onclick="alert('🔒 Checkout: ALO SET VENDOR - $9.99 one-time')"><i class="fas fa-cart-shopping"></i> Get access</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. $14.99 and $19.99 vendors (under the $9.99 ones, as specified) -->
+        <div class="price-tier">
+            <div class="tier-title">🔥 PREMIUM NICHE · $14.99 & $19.99</div>
+            <div class="cards">
+                <!-- SHOE SUPPLIER $14.99 -->
+                <div class="product-card">
+                    <div class="card-badge">SNEAKERS</div>
+                    <div class="product-icon"><i class="fas fa-shoe-prints"></i></div>
+                    <div class="product-title">SHOE SUPPLIER</div>
+                    <div class="product-desc">High-demand sneakers, designer footwear replicas. Overseas vendor with top-tier batches.</div>
+                    <div class="price-row"><span class="current-price">$14.99</span><span class="old-price">$49.99</span><span class="sale-tag">POPULAR</span></div>
+                    <button class="btn-buy" onclick="alert('🔒 Checkout: SHOE SUPPLIER - $14.99 one-time')"><i class="fas fa-bag-shopping"></i> Get access</button>
+                </div>
+                <!-- WATCH VENDOR $14.99 -->
+                <div class="product-card">
+                    <div class="card-badge">TIMEPIECES</div>
+                    <div class="product-icon"><i class="fas fa-clock"></i></div>
+                    <div class="product-title">WATCH VENDOR</div>
+                    <div class="product-desc">Luxury watch style replicas & premium timepieces. Wholesale prices, high margins.</div>
+                    <div class="price-row"><span class="current-price">$14.99</span><span class="old-price">$59.99</span><span class="sale-tag">SALE</span></div>
+                    <button class="btn-buy" onclick="alert('🔒 Checkout: WATCH VENDOR - $14.99 one-time')"><i class="fas fa-bag-shopping"></i> Get access</button>
+                </div>
+                <!-- BAG VENDOR $14.99 -->
+                <div class="product-card">
+                    <div class="card-badge">HANDBAGS</div>
+                    <div class="product-icon"><i class="fas fa-bag-shopping"></i></div>
+                    <div class="product-title">BAG VENDOR</div>
+                    <div class="product-desc">Designer handbag replicas, tote bags, luxury accessories. Direct overseas sourcing.</div>
+                    <div class="price-row"><span class="current-price">$14.99</span><span class="old-price">$64.99</span><span class="sale-tag">TRENDING</span></div>
+                    <button class="btn-buy" onclick="alert('🔒 Checkout: BAG VENDOR - $14.99 one-time')"><i class="fas fa-bag-shopping"></i> Get access</button>
+                </div>
+                <!-- RECEIPT & VIEW BOT BUNDLE $19.99 -->
+                <div class="product-card">
+                    <div class="card-badge">AUTOMATION</div>
+                    <div class="product-icon"><i class="fas fa-robot"></i></div>
+                    <div class="product-title">RECEIPT & VIEW BOT BUNDLE</div>
+                    <div class="product-desc">Automated receipt generator + view bot for social proof. Boost engagement instantly.</div>
+                    <div class="price-row"><span class="current-price">$19.99</span><span class="old-price">$49.99</span><span class="sale-tag">BOT</span></div>
+                    <button class="btn-buy" onclick="alert('🔒 Checkout: RECEIPT & VIEW BOT BUNDLE - $19.99 one-time')"><i class="fas fa-arrow-right"></i> Get access</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- extra vibe: all vendor callout card matching the screenshots style -->
+        <div style="background: linear-gradient(120deg, #0E0B16, #161222); border-radius: 2rem; padding: 1.5rem 2rem; margin-top: 1rem; border: 1px solid #322B48; text-align: center;">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                <i class="fas fa-gem" style="font-size: 2rem; color: #CAA8FF;"></i>
+                <span style="font-weight: 700; font-size: 1.2rem;">The Ultimate Flip Kit — USA + ALL overseas vendors</span>
+                <button class="btn-buy" style="width: auto; padding: 0.6rem 1.8rem; background: #3B2A5E;" onclick="alert('🏆 Ultimate Bundle: USA SUPPLIERS+ ALL VENDORS $34.99 — best deal!')">Grab $34.99 bundle <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <p style="margin-top: 12px; font-size: 0.8rem; color: #B7A9DF;">✔ Verified suppliers ✔ Wholesale access ✔ Instant delivery</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><i class="fas fa-lock"></i> One-time payment · Lifetime access · Instant vendor details after purchase<br>© 2025 paytoflip — Pay less to flip for more. <a href="#">Terms</a> · <a href="#">Contact</a> · <a href="#">✨ 50k+ resellers</a></p>
+    </div>
+</div>
+
+<!-- simple interactive for demonstration, no external dependencies needed -->
+</body>
+</html>
